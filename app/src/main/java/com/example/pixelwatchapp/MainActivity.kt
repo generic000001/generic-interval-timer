@@ -4,9 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -15,9 +19,6 @@ import androidx.wear.compose.material.Text
 import androidx.wear.compose.material.TimeText
 import androidx.wear.compose.material.VignettePosition
 import androidx.wear.compose.material.Vignette
-import androidx.wear.compose.navigation.SwipeDismissableNavHost
-import androidx.wear.compose.navigation.composable
-import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import com.example.pixelwatchapp.ui.theme.PixelWatchAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -32,7 +33,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun WearApp() {
     PixelWatchAppTheme {
-        val navController = rememberSwipeDismissableNavController()
+        val currentScreen = remember { mutableStateOf("home") }
 
         Box(
             modifier = Modifier
@@ -40,16 +41,9 @@ fun WearApp() {
                 .background(Color.Black),
             contentAlignment = Alignment.Center
         ) {
-            SwipeDismissableNavHost(
-                navController = navController,
-                startDestination = "home"
-            ) {
-                composable("home") {
-                    HomeScreen(navController)
-                }
-                composable("settings") {
-                    SettingsScreen(navController)
-                }
+            when (currentScreen.value) {
+                "home" -> HomeScreen { currentScreen.value = "settings" }
+                "settings" -> SettingsScreen { currentScreen.value = "home" }
             }
 
             Vignette(vignettePosition = VignettePosition.TopAndBottom)
@@ -59,16 +53,15 @@ fun WearApp() {
 }
 
 @Composable
-fun HomeScreen(navController: androidx.wear.compose.navigation.SwipeDismissableNavController) {
-    Box(
+fun HomeScreen(onNavigateToSettings: () -> Unit) {
+    Column(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text("Pixel Watch App", color = Color.White)
         Button(
-            onClick = {
-                navController.navigate("settings")
-            },
-            modifier = Modifier.align(Alignment.Center)
+            onClick = onNavigateToSettings
         ) {
             Text("Go to Settings")
         }
@@ -76,16 +69,15 @@ fun HomeScreen(navController: androidx.wear.compose.navigation.SwipeDismissableN
 }
 
 @Composable
-fun SettingsScreen(navController: androidx.wear.compose.navigation.SwipeDismissableNavController) {
-    Box(
+fun SettingsScreen(onNavigateHome: () -> Unit) {
+    Column(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text("Settings", color = Color.White)
         Button(
-            onClick = {
-                navController.popBackStack()
-            },
-            modifier = Modifier.align(Alignment.Center)
+            onClick = onNavigateHome
         ) {
             Text("Back Home")
         }
