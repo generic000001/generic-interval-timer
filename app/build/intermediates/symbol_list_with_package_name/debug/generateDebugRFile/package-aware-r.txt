@@ -1,0 +1,4 @@
+com.example.pixelwatchapp
+string app_name
+string hello_world
+style Theme_PixelWatchApp
