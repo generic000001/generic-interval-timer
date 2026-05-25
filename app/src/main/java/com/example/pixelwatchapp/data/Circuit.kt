@@ -18,10 +18,10 @@ object CircuitTemplates {
     fun highIntensityCircuit() = Circuit(
         name = "High Intensity",
         intervals = listOf(
-            Interval("Work", 10 * 60 * 1000L),      // 10 mins
-            Interval("Rest", 15 * 60 * 1000L),      // 15 mins
-            Interval("Work", 10 * 60 * 1000L),      // 10 mins
-            Interval("Rest", 10 * 60 * 1000L)       // 10 mins
+            Interval("Work", 10 * 1000L),      // 10 secs
+            Interval("Rest", 15 * 1000L),      // 15 secs
+            Interval("Work", 10 * 1000L),      // 10 secs
+            Interval("Rest", 10 * 1000L)       // 10 secs
         )
     )
 
