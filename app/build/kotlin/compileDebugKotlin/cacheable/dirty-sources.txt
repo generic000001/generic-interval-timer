@@ -1,2 +1,0 @@
-D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\src\main\java\com\example\pixelwatchapp\MainActivity.kt
-D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\src\main\java\com\example\pixelwatchapp\ui\theme\Theme.kt
