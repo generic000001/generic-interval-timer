@@ -4,14 +4,53 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Background circle -->
     <path
         android:pathData="M54,6C28.9,6 8,26.9 8,52c0,25.1 20.9,46 46,46s46,-20.9 46,-46C100,26.9 79.1,6 54,6ZM54,92C33.9,92 18,76.1 18,56c0,-20.1 15.9,-36 36,-36s36,15.9 36,36C90,76.1 74.1,92 54,92Z"
-        android:fillColor="#0F9D58" />
+        android:fillColor="#1976D2" />
+    <!-- Head (circle as path) -->
     <path
-        android:pathData="M45,50 L50,55 L65,40"
+        android:pathData="M54,22 Q60,22 60,28 Q60,34 54,34 Q48,34 48,28 Q48,22 54,22"
+        android:fillColor="#FFFFFF" />
+    <!-- Body (torso in running position - leaning forward) -->
+    <path
+        android:pathData="M54,34L58,50"
         android:strokeColor="#FFFFFF"
         android:strokeWidth="3"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:fillColor="@android:color/transparent" />
+        android:strokeLineCap="round" />
+    <!-- Left arm (raised forward) -->
+    <path
+        android:pathData="M58,38L50,32"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <!-- Right arm (back) -->
+    <path
+        android:pathData="M58,38L65,45"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <!-- Left leg (forward) -->
+    <path
+        android:pathData="M58,50L52,72"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <!-- Right leg (back) -->
+    <path
+        android:pathData="M58,50L68,65"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <!-- Motion lines for speed -->
+    <path
+        android:pathData="M35,45L42,48"
+        android:strokeColor="#4FC3F7"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M38,55L44,58"
+        android:strokeColor="#4FC3F7"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
 </vector>
