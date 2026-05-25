@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -57,20 +58,29 @@ fun CircuitSelectScreen(onSelectCircuit: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            "Interval Timer",
-            style = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            "Interval",
+            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+        )
+        Text(
+            "Timer",
+            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
         )
 
         Button(
             onClick = onSelectCircuit,
-            modifier = Modifier.padding(top = 16.dp)
+            modifier = Modifier
+                .padding(top = 12.dp)
+                .size(70.dp)
         ) {
-            Text("Start Workout")
+            Text(
+                "Start",
+                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            )
         }
     }
 }
@@ -169,13 +179,13 @@ fun ProgressBar(
         modifier = modifier
             .background(Color.DarkGray)
             .padding(2.dp)
+            .fillMaxWidth()
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth(progress.coerceIn(0f, 1f))
                 .background(Color.Cyan)
-        ) {
-            // Height taken from parent, fillMaxHeight doesn't work well in Box sometimes
-        }
+                .height(6.dp)
+        )
     }
 }
