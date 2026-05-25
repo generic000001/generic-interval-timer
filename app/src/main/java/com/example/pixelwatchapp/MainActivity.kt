@@ -8,7 +8,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.example.pixelwatchapp.data.CircuitTemplates
 import com.example.pixelwatchapp.ui.TimerScreen
 import com.example.pixelwatchapp.ui.theme.PixelWatchAppTheme
@@ -22,17 +21,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             PixelWatchAppTheme {
                 val timerState by timerViewModel.timerState.collectAsState()
-                var showCircuitSelect by remember { mutableStateOf(false) }
+                val configuredCircuitState = remember { mutableStateOf(CircuitTemplates.highIntensityCircuit()) }
 
                 TimerScreen(
                     timerState = timerState,
                     viewModel = timerViewModel,
-                    onCircuitSelect = {
-                        if (!showCircuitSelect) {
-                            timerViewModel.startCircuit(CircuitTemplates.highIntensityCircuit())
-                            showCircuitSelect = true
-                        }
-                    }
+                    selectedCircuit = configuredCircuitState.value,
+                    onStartCircuit = { circuit -> timerViewModel.startCircuit(circuit) },
+                    onCircuitUpdate = { updatedCircuit -> configuredCircuitState.value = updatedCircuit }
                 )
             }
         }
