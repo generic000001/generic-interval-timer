@@ -1,0 +1,8 @@
+com.example.pixelwatchapp-pngs-0 D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\build\generated\res\pngs\debug
+com.example.pixelwatchapp-updated_navigation_xml-1 D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\build\generated\updated_navigation_xml\debug
+com.example.pixelwatchapp-packageDebugResources-2 D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.pixelwatchapp-packageDebugResources-3 D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.pixelwatchapp-debug-4 D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.pixelwatchapp-debug-5 D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\src\debug\res
+com.example.pixelwatchapp-main-6 D:\source\copilot-worktrees\generic-interval-timer\generic000001-jubilant-tribble\app\src\main\res
+gradleHome-0 C:\Users\RaeesGillani\.gradle
