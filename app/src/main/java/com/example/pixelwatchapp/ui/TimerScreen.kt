@@ -18,7 +18,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,8 +34,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -53,6 +61,30 @@ import com.example.pixelwatchapp.viewmodel.TimerViewModel
 private const val MIN_INTERVAL_SECONDS = 1L
 private const val MAX_HOURS = 99
 private const val MAX_PHASE_NAME_LENGTH = 24
+private val AccentStart = Color(0xFF8A5CFF)
+private val AccentEnd = Color(0xFF3CCBFF)
+
+@Composable
+private fun IconActionButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier.size(50.dp),
+    enabled: Boolean = true,
+    iconSize: Dp = 22.dp
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = Modifier.size(iconSize)
+        )
+    }
+}
 
 @Composable
 fun TimerScreen(
@@ -177,12 +209,8 @@ fun CircuitSelectScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            "Interval",
-            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
-        )
-        Text(
-            "Timer",
-            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            "Interval Phase Timer",
+            style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.White)
         )
 
         Row(
@@ -192,25 +220,19 @@ fun CircuitSelectScreen(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(
+            IconActionButton(
+                icon = Icons.Rounded.PlayArrow,
+                contentDescription = "Start",
                 onClick = onStartCircuit,
                 modifier = Modifier.size(56.dp)
-            ) {
-                Text(
-                    "Start",
-                    style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                )
-            }
+            )
 
-            Button(
+            IconActionButton(
+                icon = Icons.Rounded.Edit,
+                contentDescription = "Edit",
                 onClick = onEditCircuit,
                 modifier = Modifier.size(56.dp)
-            ) {
-                Text(
-                    "Edit",
-                    style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                )
-            }
+            )
         }
 
         Text(
@@ -269,31 +291,34 @@ fun IntervalEditorScreen(
                         colors = ChipDefaults.secondaryChipColors(),
                         modifier = Modifier.fillMaxWidth(0.62f)
                     )
-                    Button(
+                    IconActionButton(
+                        icon = Icons.Rounded.Edit,
+                        contentDescription = "Rename phase",
                         onClick = { onRenameInterval(index) },
-                        modifier = Modifier.size(34.dp)
-                    ) {
-                        Text("Aa", style = TextStyle(fontSize = 8.sp, fontWeight = FontWeight.Bold))
-                    }
-                    Button(
+                        modifier = Modifier.size(34.dp),
+                        iconSize = 16.dp
+                    )
+                    IconActionButton(
+                        icon = Icons.Rounded.Delete,
+                        contentDescription = "Remove phase",
                         onClick = { onRemoveInterval(index) },
                         enabled = circuit.intervals.size > 1,
-                        modifier = Modifier.size(34.dp)
-                    ) {
-                        Text("-", style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold))
-                    }
+                        modifier = Modifier.size(34.dp),
+                        iconSize = 16.dp
+                    )
                 }
             }
 
             item {
-                Button(
+                IconActionButton(
+                    icon = Icons.Rounded.Add,
+                    contentDescription = "Add phase",
                     onClick = onAddInterval,
                     modifier = Modifier
                         .padding(top = 4.dp)
-                        .size(64.dp)
-                ) {
-                    Text("Add", style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold))
-                }
+                        .size(64.dp),
+                    iconSize = 24.dp
+                )
             }
 
             item {
@@ -353,7 +378,9 @@ fun RenamePhaseScreen(
             style = TextStyle(fontSize = 10.sp, color = Color.Gray),
             modifier = Modifier.padding(top = 6.dp)
         )
-        Button(
+        IconActionButton(
+            icon = Icons.Rounded.Check,
+            contentDescription = "Save phase name",
             onClick = {
                 onSaveName(trimmedName)
                 onDone()
@@ -362,9 +389,7 @@ fun RenamePhaseScreen(
             modifier = Modifier
                 .padding(top = 8.dp)
                 .size(62.dp)
-        ) {
-            Text("Save", style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold))
-        }
+        )
     }
 }
 
@@ -469,7 +494,9 @@ fun DurationWheelScreen(
             )
         }
 
-        Button(
+        IconActionButton(
+            icon = Icons.Rounded.Check,
+            contentDescription = "Save duration",
             onClick = {
                 val totalSeconds = (hours * 3600L) + (minutes * 60L) + seconds
                 onSaveDuration(totalSeconds.coerceAtLeast(MIN_INTERVAL_SECONDS) * 1000L)
@@ -478,9 +505,7 @@ fun DurationWheelScreen(
             modifier = Modifier
                 .padding(top = 8.dp)
                 .size(62.dp)
-        ) {
-            Text("Save", style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold))
-        }
+        )
     }
 }
 
@@ -576,7 +601,7 @@ fun TimerDisplayScreen(
             style = TextStyle(
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (timerState.isCompleted) Color.Green else Color.White
+                color = Color.White
             ),
             modifier = Modifier.padding(top = 8.dp)
         )
@@ -601,7 +626,7 @@ fun TimerDisplayScreen(
         if (timerState.isCompleted) {
             Text(
                 text = "Circuit Complete!",
-                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.Green),
+                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White),
                 modifier = Modifier.padding(vertical = 2.dp)
             )
         }
@@ -614,24 +639,18 @@ fun TimerDisplayScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (!timerState.isCompleted) {
-                Button(
-                    onClick = { viewModel.toggleTimer() },
-                    modifier = Modifier.size(50.dp)
-                ) {
-                    Text(if (timerState.isRunning) "⏸" else "▶")
-                }
-            }
-
-            Button(
-                onClick = { viewModel.resetCircuit() },
-                modifier = Modifier.size(50.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Refresh,
-                    contentDescription = "Reset",
-                    tint = Color.White
+                IconActionButton(
+                    icon = if (timerState.isRunning) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    contentDescription = if (timerState.isRunning) "Pause timer" else "Start timer",
+                    onClick = { viewModel.toggleTimer() }
                 )
             }
+
+            IconActionButton(
+                icon = Icons.Rounded.Refresh,
+                contentDescription = "Reset circuit",
+                onClick = { viewModel.resetCircuit() }
+            )
         }
     }
 }
@@ -659,10 +678,16 @@ fun IntervalSegmentsBar(
             verticalAlignment = Alignment.CenterVertically
         ) {
             repeat(totalIntervals) { index ->
+                val blendProgress = if (totalIntervals == 1) {
+                    0.5f
+                } else {
+                    index.toFloat() / (totalIntervals - 1).coerceAtLeast(1).toFloat()
+                }
+                val blendedAccent = lerp(AccentStart, AccentEnd, blendProgress)
                 val segmentColor = when {
-                    isCompleted -> Color(0xFF4CAF50)
-                    index == currentIntervalIndex -> Color(0xFF64B5F6)
-                    else -> Color(0xFF4A4A4A)
+                    isCompleted -> blendedAccent
+                    index == currentIntervalIndex -> blendedAccent
+                    else -> Color(0xFF262626)
                 }
                 Box(
                     modifier = Modifier

@@ -1,6 +1,6 @@
-# Pixel Watch App
+# Interval Phase Timer
 
-A starter template for Google Pixel Watch (Wear OS) applications built with Jetpack Compose.
+A Wear OS interval timer built with Jetpack Compose.
 
 ## Features
 

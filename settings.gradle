@@ -15,5 +15,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Pixel Watch App"
+rootProject.name = "Interval Phase Timer"
 include ':app'
