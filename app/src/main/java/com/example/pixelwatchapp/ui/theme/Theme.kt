@@ -1,22 +1,23 @@
 package com.example.pixelwatchapp.ui.theme
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.wear.compose.material.Colors
 import androidx.wear.compose.material.MaterialTheme
 
 private val wearColorPalette: Colors = Colors(
-    primary = androidx.compose.ui.graphics.Color(0xFF4A90E2),
-    primaryVariant = androidx.compose.ui.graphics.Color(0xFF1E3A8A),
-    secondary = androidx.compose.ui.graphics.Color(0xFFF5A623),
-    secondaryVariant = androidx.compose.ui.graphics.Color(0xFFD68910),
-    background = androidx.compose.ui.graphics.Color.Black,
-    surface = androidx.compose.ui.graphics.Color(0xFF1A1A1A),
-    error = androidx.compose.ui.graphics.Color(0xFFE74C3C),
-    onPrimary = androidx.compose.ui.graphics.Color.White,
-    onSecondary = androidx.compose.ui.graphics.Color.Black,
-    onBackground = androidx.compose.ui.graphics.Color.White,
-    onSurface = androidx.compose.ui.graphics.Color.White,
-    onError = androidx.compose.ui.graphics.Color.White
+    primary = Color.White,
+    primaryVariant = Color(0xFFF2F2F2),
+    secondary = Color.White,
+    secondaryVariant = Color(0xFFE6E6E6),
+    background = Color.Black,
+    surface = Color(0xFF111111),
+    error = Color(0xFFFF6B6B),
+    onPrimary = Color.Black,
+    onSecondary = Color.Black,
+    onBackground = Color.White,
+    onSurface = Color.White,
+    onError = Color.Black
 )
 
 @Composable

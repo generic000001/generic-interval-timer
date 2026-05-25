@@ -2,7 +2,7 @@
 # Pixel Watch Emulator Setup Script
 
 echo "========================================"
-echo "Pixel Watch App - Emulator Setup"
+echo "Interval Phase Timer - Emulator Setup"
 echo "========================================"
 echo ""
 
